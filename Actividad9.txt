@@ -1,0 +1,38 @@
+Tarea práctica: Refactorización con patrones estructurales
+Contexto
+Trabajas para una startup de domótica llamada SmartHome . El sistema actual controla luces, televisores y equipos de audio. Sin embargo, el código ha crecido de forma caótica.
+
+Recientemente, se adquirió una antigua empresa de iluminación ("OldSchoolCo"), cuyos dispositivos son incompatibles con nuestra interfaz estándar. Además, los clientes se quejan de que configurar el sistema para ver una película es muy tedioso.
+
+El problema
+El código actual en Mainy CentralHubexhibe los siguientes síntomas:
+
+Incompatibilidad: El sistema central tiene que preguntar mediante if/elsecomprobaciones con qué tipo de dispositivo está tratando para saber qué método llamar ( turnOnvs ignite).
+
+Complejidad del cliente: para activar el "Modo de película", el usuario debe orquestar manualmente 4 o 5 dispositivos en el orden correcto.
+
+Rigidez: La funcionalidad de registro (registro de actividad) se mezcla directamente dentro de las clases del dispositivo.
+
+Asignación
+Identificación: Analice el código base proporcionado. Ejecútelo y observe la complejidad del mainmétodo y las comprobaciones de tipos en el administrador de dispositivos.
+
+Refactorización (Implementar al menos 2 patrones):
+
+Adaptador (Obligatorio): Cree una clase adaptadora para OldVintageLampque implemente la ISmartDeviceinterfaz. Elimine las if/elsecomprobaciones de tipo en el bucle principal.
+
+Fachada (Obligatorio): Crea una clase SmartHomeFacade(o ) que exponga un método simple . Este método debe encapsular la complejidad de apagar las luces, encender el televisor, conectar el audio y configurar la configuración.HomeTheaterFacadestartMovieMode()
+
+Decorador (Opcional/Extra): Actualmente, ModernLightimprime directamente el registro "INFO: Encendiendo...". Intente eliminarlo de la clase base y crear uno LoggingDecoratorque envuelva cualquier dispositivo para agregar el registro dinámicamente.
+
+Entregable:
+
+Código refactorizado en su idioma preferido.
+
+Diagrama de clases (opcional, pero recomendado) de la nueva estructura.
+
+Código base
+Seleccione el archivo correspondiente a su lenguaje (Java, C# o TypeScript).
+
+código basecsharp.md código basecsharp.md5 de diciembre de 2025, 12:19 p. m.
+código basejava.md código basejava.md5 de diciembre de 2025, 12:19 p. m.
+conjuntos de código base.md conjuntos de código base.md5 de diciembre de 2025, 12:19 p. m.
